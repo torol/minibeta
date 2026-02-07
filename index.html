@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>MiniBeta</title>
+    <style>
+
+.choice-wrap {
+    position: relative;
+    width: 70%;
+    padding-bottom: 70%;
+    margin: auto;
+    margin-top: 5vw;
+    margin-bottom: 5vw;
+}
+
+.choice-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.choice-row {
+    width: 100%;
+    height: 33.33%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.choice {
+    padding: 2%;
+    width: 29.33%;
+    height: 88%;
+}
+
+.choice div {
+    width: 100%;
+    height: 100%;
+    border-radius: 3vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10vw;
+}
+
+.choice:nth-child(2) div {
+    background-color: chocolate;
+}
+
+.choice:first-child div, .choice:last-child div {
+    background-color: palegreen;
+}
+
+.control-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 20%;
+}
+
+.control-row {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control  {
+    padding: 2%;
+    width: 20%;
+    height: 80%;
+}
+
+.control div {
+    width: 100%;
+    height: 100%;
+    border-radius: 3vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4vw;
+    background-color: pink;
+}
+
+.status-wrap, .toaster-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 10%;
+}
+
+.status-row, .toaster-row {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-row div, .toaster-row div {
+    width: 98%;
+    height: 90%;
+    padding: 1%;
+    -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
+    -moz-box-sizing: border-box;    /* Firefox, other Gecko */
+    box-sizing: border-box;         /* Opera/IE 8+ */
+    border: 0.3vw black solid;
+    border-radius: 1vw;
+    font-size: 3vw;
+}
+
+
+.spell-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 10%;
+}
+
+.spell div {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6vw;
+}
+
+    </style>
+</head>
+
+<body>
+<div id="myapp"></div>
+<script type="module" src="./tyrianapp.js"></script>
+</body>
+
+</html>

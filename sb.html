@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>MiniBeta</title>
+  <style>
+    .sb-hive-input {
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-rendering: optimizelegibility;
+      line-height: 1.25;
+      height: 1.25em;
+      width: 100%;
+      font-size: 2em;
+      padding-top: calc(var(--vertical-spacing-0-5) / 2);
+      text-align: center;
+      position: relative;
+    }
+
+    .sb-hive {
+      width: 90%;
+      -webkit-tap-highlight-color: var(--transparent);
+      user-select: none;
+      margin: calc(var(--vertical-spacing-2-5) * 1.25) auto;
+    }
+
+    .hive {
+      position: relative;
+      width: 100%;
+      padding-bottom: 103.9230484542%
+    }
+
+    .hive .cell-letter {
+      fill: var(--text);
+      font-weight: 700;
+      font-size: 1.875em;
+      text-anchor: middle;
+      text-transform: uppercase;
+      pointer-events: none
+    }
+
+    .hive.shuffling .outer > .cell-letter {
+      opacity: 0
+    }
+
+    .hive.fade-out .outer > .cell-letter {
+      opacity: 0;
+      transition: opacity .3s
+    }
+
+    .hive.fade-in .outer > .cell-letter {
+      opacity: 1;
+      transition: opacity .3s
+    }
+
+    .hive.revealed {
+      opacity: .5
+    }
+
+    .hive-cell {
+      position: absolute;
+      top: 33.3333333333%;
+      left: 30%;
+      width: 40%;
+      height: 33.3333333333%
+    }
+
+    .hive-cell .cell-fill {
+      cursor: pointer;
+      fill: var(--bg-tile-sb);
+      stroke: var(--bg-page);
+      transition: all 100ms
+    }
+
+    .hive-cell .cell-fill.push-active {
+      fill: var(--bg-tile-sb)
+    }
+
+    .hive-cell:first-child .cell-fill {
+      fill: var(--bg-sb)
+    }
+
+    .hive-cell:first-child .cell-letter {
+      fill: var(--text-constant)
+    }
+
+    .hive-cell > .cell-fill.push-active {
+      transform: scale3d(0.86, 0.86, 1);
+      transform-origin: center center
+    }
+
+    .hive-cell:nth-child(1) {
+      transform: translate(0, 0)
+    }
+
+    .hive-cell:nth-child(2) {
+      transform: translate(-75%, -50%)
+    }
+
+    .hive-cell:nth-child(3) {
+      transform: translate(0, -100%)
+    }
+
+    .hive-cell:nth-child(4) {
+      transform: translate(75%, -50%)
+    }
+
+    .hive-cell:nth-child(5) {
+      transform: translate(75%, 50%)
+    }
+
+    .hive-cell:nth-child(6) {
+      transform: translate(0, 100%)
+    }
+
+    .hive-cell:nth-child(7) {
+      transform: translate(-75%, 50%)
+    }
+
+    @media (max-width: 375.98px) {
+      .sb-hive {
+        width: 70%;
+        margin: 4vh auto
+      }
+
+      .hive .cell-letter {
+        font-size: 2.5em
+      }
+
+      .sb-controls {
+        padding-bottom: calc(var(--vertical-spacing-0-5) * 2.5)
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+<div class="sb-hive-input" data-testid="sb-hive-input"><span class="sb-hive-input-content non-empty"
+                                                             data-testid="sb-hive-input-content-is-accepting"
+                                                             style="font-size: 0.962706em;"><span
+        class="sb-input-bright" data-testid="sb-input-bright">w</span><span class=""
+                                                                            data-testid="sb-input">l</span><span
+        class="" data-testid="sb-input">n</span><span class="" data-testid="sb-input">i</span><span
+        class="sb-input-bright" data-testid="sb-input-bright">w</span><span class="sb-input-bright"
+                                                                            data-testid="sb-input-bright">w</span><span
+        class="sb-input-bright" data-testid="sb-input-bright">w</span><span class="sb-input-bright"
+                                                                            data-testid="sb-input-bright">w</span><span
+        class="sb-input-bright" data-testid="sb-input-bright">w</span><span class="sb-input-bright"
+                                                                            data-testid="sb-input-bright">w</span><span
+        class="sb-input-bright" data-testid="sb-input-bright">w</span><span class=""
+                                                                            data-testid="sb-input">l</span></span>
+</div>
+
+<div class="sb-hive">
+  <div class="hive">
+    <svg class="hive-cell center" viewBox="0 0 120 103.92304845413263" data-testid="hive-cell-center">
+      <polygon class="cell-fill"
+               points="0,51.96152422706631 30,0 90,0 120,51.96152422706631 90,103.92304845413263 30,103.92304845413263"
+               stroke="white" stroke-width="7.5" data-testid="cell-fill"></polygon>
+      <text class="cell-letter" x="50%" y="50%" dy="0.35em" data-testid="cell-letter">w</text>
+    </svg>
+    <svg class="hive-cell outer" viewBox="0 0 120 103.92304845413263" data-testid="hive-cell-outer">
+      <polygon class="cell-fill"
+               points="0,51.96152422706631 30,0 90,0 120,51.96152422706631 90,103.92304845413263 30,103.92304845413263"
+               stroke="white" stroke-width="7.5" data-testid="cell-fill"></polygon>
+      <text class="cell-letter" x="50%" y="50%" dy="0.35em" data-testid="cell-letter">o</text>
+    </svg>
+    <svg class="hive-cell outer" viewBox="0 0 120 103.92304845413263" data-testid="hive-cell-outer">
+      <polygon class="cell-fill"
+               points="0,51.96152422706631 30,0 90,0 120,51.96152422706631 90,103.92304845413263 30,103.92304845413263"
+               stroke="white" stroke-width="7.5" data-testid="cell-fill"></polygon>
+      <text class="cell-letter" x="50%" y="50%" dy="0.35em" data-testid="cell-letter">l</text>
+    </svg>
+    <svg class="hive-cell outer" viewBox="0 0 120 103.92304845413263" data-testid="hive-cell-outer">
+      <polygon class="cell-fill"
+               points="0,51.96152422706631 30,0 90,0 120,51.96152422706631 90,103.92304845413263 30,103.92304845413263"
+               stroke="white" stroke-width="7.5" data-testid="cell-fill"></polygon>
+      <text class="cell-letter" x="50%" y="50%" dy="0.35em" data-testid="cell-letter">n</text>
+    </svg>
+    <svg class="hive-cell outer" viewBox="0 0 120 103.92304845413263" data-testid="hive-cell-outer">
+      <polygon class="cell-fill"
+               points="0,51.96152422706631 30,0 90,0 120,51.96152422706631 90,103.92304845413263 30,103.92304845413263"
+               stroke="white" stroke-width="7.5" data-testid="cell-fill"></polygon>
+      <text class="cell-letter" x="50%" y="50%" dy="0.35em" data-testid="cell-letter">i</text>
+    </svg>
+    <svg class="hive-cell outer" viewBox="0 0 120 103.92304845413263" data-testid="hive-cell-outer">
+      <polygon class="cell-fill"
+               points="0,51.96152422706631 30,0 90,0 120,51.96152422706631 90,103.92304845413263 30,103.92304845413263"
+               stroke="white" stroke-width="7.5" data-testid="cell-fill"></polygon>
+      <text class="cell-letter" x="50%" y="50%" dy="0.35em" data-testid="cell-letter">a</text>
+    </svg>
+    <svg class="hive-cell outer" viewBox="0 0 120 103.92304845413263" data-testid="hive-cell-outer">
+      <polygon class="cell-fill"
+               points="0,51.96152422706631 30,0 90,0 120,51.96152422706631 90,103.92304845413263 30,103.92304845413263"
+               stroke="white" stroke-width="7.5" data-testid="cell-fill"></polygon>
+      <text class="cell-letter" x="50%" y="50%" dy="0.35em" data-testid="cell-letter">g</text>
+    </svg>
+  </div>
+</div>
+<div id="myapp"></div>
+<script type="module" src="./tyrianapp.js"></script>
+</body>
+
+</html>
